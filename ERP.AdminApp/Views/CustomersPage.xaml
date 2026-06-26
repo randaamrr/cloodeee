@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ERP.AdminApp.Views.CustomersPage"
+             Title="العملاء">
+
+    <ContentPage.Content>
+        <VerticalStackLayout Padding="30" VerticalOptions="Center">
+            <Label Text="👥 شاشة العملاء"
+                   FontSize="22"
+                   HorizontalOptions="Center" />
+            <Label Text="(قيد التطوير - هتتربط بالـ API بعدين)"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ContentPage.Content>
+</ContentPage>
