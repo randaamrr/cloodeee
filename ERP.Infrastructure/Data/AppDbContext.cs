@@ -29,10 +29,6 @@ public class AppDbContext : DbContext
             e.HasIndex(p => p.SKU).IsUnique();
             e.Property(p => p.SKU).HasMaxLength(50);
             e.Property(p => p.Name).HasMaxLength(200);
-            e.Property(p => p.BasePrice).HasColumnType("decimal(18,2)");
-            e.Property(p => p.PurchasePrice).HasColumnType("decimal(18,2)");
-            e.Property(p => p.CurrentQty).HasColumnType("decimal(18,2)");
-            e.Property(p => p.SafeStockQty).HasColumnType("decimal(18,2)");
             e.HasOne(p => p.Category).WithMany(c => c.Products).HasForeignKey(p => p.CategoryId);
         });
 
@@ -48,17 +44,12 @@ public class AppDbContext : DbContext
             e.Property(c => c.Name).HasMaxLength(200);
             e.Property(c => c.Phone).HasMaxLength(20);
             e.Property(c => c.Address).HasMaxLength(500);
-            e.Property(c => c.CreditLimit).HasColumnType("decimal(18,2)");
-            e.Property(c => c.Balance).HasColumnType("decimal(18,2)");
         });
 
         modelBuilder.Entity<Invoice>(e =>
         {
             e.HasIndex(i => i.InvoiceNumber).IsUnique();
             e.Property(i => i.InvoiceNumber).HasMaxLength(50);
-            e.Property(i => i.TotalAmount).HasColumnType("decimal(18,2)");
-            e.Property(i => i.Discount).HasColumnType("decimal(18,2)");
-            e.Property(i => i.NetAmount).HasColumnType("decimal(18,2)");
             e.Property(i => i.Notes).HasMaxLength(500);
             e.HasOne(i => i.Customer).WithMany(c => c.Invoices).HasForeignKey(i => i.CustomerId);
             e.HasOne(i => i.SalesRep).WithMany().HasForeignKey(i => i.SalesRepId).OnDelete(DeleteBehavior.Restrict);
@@ -66,16 +57,12 @@ public class AppDbContext : DbContext
 
         modelBuilder.Entity<InvoiceItem>(e =>
         {
-            e.Property(i => i.Quantity).HasColumnType("decimal(18,2)");
-            e.Property(i => i.UnitPrice).HasColumnType("decimal(18,2)");
-            e.Property(i => i.TotalPrice).HasColumnType("decimal(18,2)");
             e.HasOne(i => i.Invoice).WithMany(inv => inv.Items).HasForeignKey(i => i.InvoiceId);
             e.HasOne(i => i.Product).WithMany().HasForeignKey(i => i.ProductId);
         });
 
         modelBuilder.Entity<InventoryTransaction>(e =>
         {
-            e.Property(t => t.Quantity).HasColumnType("decimal(18,2)");
             e.Property(t => t.Notes).HasMaxLength(500);
             e.HasOne(t => t.Product).WithMany().HasForeignKey(t => t.ProductId);
         });

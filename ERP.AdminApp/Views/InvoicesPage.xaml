@@ -5,14 +5,65 @@
              Title="الفواتير">
 
     <ContentPage.Content>
-        <VerticalStackLayout Padding="30" VerticalOptions="Center">
-            <Label Text="🧾 شاشة الفواتير"
-                   FontSize="22"
-                   HorizontalOptions="Center" />
-            <Label Text="(قيد التطوير - هتتربط بالـ API بعدين)"
-                   FontSize="14"
-                   TextColor="Gray"
-                   HorizontalOptions="Center" />
-        </VerticalStackLayout>
+        <Grid RowDefinitions="Auto,Auto,*" Padding="15">
+
+            <Button Grid.Row="0"
+                    Text="+ إنشاء فاتورة جديدة"
+                    Clicked="OnCreateClicked"
+                    Margin="0,0,0,10" />
+
+            <Label Grid.Row="1"
+                   x:Name="LoadingLabel"
+                   Text="جاري تحميل الفواتير..."
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   Margin="0,10"
+                   IsVisible="False" />
+
+            <RefreshView Grid.Row="2"
+                         x:Name="RefreshView"
+                         Refreshing="OnRefreshing">
+                <CollectionView x:Name="InvoicesCollectionView">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,5" Padding="12" CornerRadius="8" BorderColor="LightGray">
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                        <Label Text="{Binding InvoiceNumber}"
+                                               FontSize="16" FontAttributes="Bold" />
+                                        <Label Text="{Binding CustomerName}"
+                                               FontSize="13" TextColor="Gray" />
+                                        <Label Text="{Binding SalesRepName, StringFormat='المندوب: {0}'}"
+                                               FontSize="11" TextColor="Gray" />
+                                        <Label Text="{Binding InvoiceDate, StringFormat='{0:yyyy-MM-dd}'}"
+                                               FontSize="11" TextColor="Gray" />
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4"
+                                                         HorizontalOptions="End">
+                                        <Label Text="{Binding NetAmount, StringFormat='{0:N2} ج.م'}"
+                                               FontSize="14" FontAttributes="Bold" TextColor="DarkGreen" />
+                                        <Frame Padding="4,2" CornerRadius="4" HasShadow="False"
+                                               BackgroundColor="LightBlue" HorizontalOptions="End">
+                                            <Label Text="{Binding Status}"
+                                                   FontSize="11" TextColor="DarkBlue" />
+                                        </Frame>
+                                        <Button Text="تغيير الحالة"
+                                                FontSize="11"
+                                                HeightRequest="32"
+                                                BackgroundColor="#FF9800"
+                                                CommandParameter="{Binding .}"
+                                                Clicked="OnChangeStatusClicked" />
+                                    </VerticalStackLayout>
+
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+
+        </Grid>
     </ContentPage.Content>
 </ContentPage>

@@ -4,50 +4,48 @@ namespace ERP.AdminApp.Services;
 
 public class CategoryService
 {
-    // ===== اتغيّر لـ false لما الـ API يجهز =====
-    private const bool UseMockData = true;
+    private readonly ApiClient _api;
 
-    private static readonly List<Category> _mockCategories = new()
+    public CategoryService(ApiClient api)
     {
-        new Category { Id = 1, Name = "زيوت" },
-        new Category { Id = 2, Name = "مشروبات" },
-        new Category { Id = 3, Name = "منظفات" },
-        new Category { Id = 4, Name = "أغذية" },
-    };
-
-    private static int _nextId = 5;
-
-    public Task<List<Category>> GetAllCategoriesAsync()
-    {
-        if (UseMockData)
-            return Task.FromResult(_mockCategories.ToList());
-
-        // TODO: var response = await _httpClient.GetFromJsonAsync<List<Category>>("api/categories");
-        return Task.FromResult(new List<Category>());
+        _api = api;
     }
 
-    public Task<bool> AddCategoryAsync(CreateCategoryRequest request)
+    public async Task<List<Category>> GetAllCategoriesAsync()
     {
-        if (UseMockData)
+        try
         {
-            _mockCategories.Add(new Category { Id = _nextId++, Name = request.Name });
-            return Task.FromResult(true);
+            return await _api.GetAsync<List<Category>>("api/categories") ?? new List<Category>();
         }
-
-        // TODO: var response = await _httpClient.PostAsJsonAsync("api/categories", request);
-        return Task.FromResult(false);
+        catch
+        {
+            return new List<Category>();
+        }
     }
 
-    public Task<bool> DeleteCategoryAsync(int id)
+    public async Task<bool> AddCategoryAsync(CreateCategoryRequest request)
     {
-        if (UseMockData)
+        try
         {
-            var item = _mockCategories.FirstOrDefault(c => c.Id == id);
-            if (item != null) _mockCategories.Remove(item);
-            return Task.FromResult(true);
+            var dto = new { Name = request.Name };
+            var result = await _api.PostAsync<object, Category>("api/categories", dto);
+            return result != null;
         }
+        catch
+        {
+            return false;
+        }
+    }
 
-        // TODO: var response = await _httpClient.DeleteAsync($"api/categories/{id}");
-        return Task.FromResult(false);
+    public async Task<bool> DeleteCategoryAsync(int id)
+    {
+        try
+        {
+            return await _api.DeleteAsync($"api/categories/{id}");
+        }
+        catch
+        {
+            return false;
+        }
     }
 }

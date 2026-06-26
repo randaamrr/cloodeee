@@ -5,14 +5,72 @@
              Title="العملاء">
 
     <ContentPage.Content>
-        <VerticalStackLayout Padding="30" VerticalOptions="Center">
-            <Label Text="👥 شاشة العملاء"
-                   FontSize="22"
-                   HorizontalOptions="Center" />
-            <Label Text="(قيد التطوير - هتتربط بالـ API بعدين)"
-                   FontSize="14"
-                   TextColor="Gray"
-                   HorizontalOptions="Center" />
-        </VerticalStackLayout>
+        <Grid RowDefinitions="Auto,Auto,*" Padding="15">
+
+            <Button Grid.Row="0"
+                    Text="+ إضافة عميل جديد"
+                    Clicked="OnAddClicked"
+                    Margin="0,0,0,10" />
+
+            <Label Grid.Row="1"
+                   x:Name="LoadingLabel"
+                   Text="جاري تحميل العملاء..."
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   Margin="0,10"
+                   IsVisible="False" />
+
+            <RefreshView Grid.Row="2"
+                         x:Name="RefreshView"
+                         Refreshing="OnRefreshing">
+                <CollectionView x:Name="CustomersCollectionView">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,5" Padding="12" CornerRadius="8" BorderColor="LightGray">
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                        <Label Text="{Binding Name}"
+                                               FontSize="16" FontAttributes="Bold" />
+                                        <Label Text="{Binding Code}"
+                                               FontSize="12" TextColor="Gray" />
+                                        <Label Text="{Binding Phone}"
+                                               FontSize="12" TextColor="Gray" />
+                                        <Label Text="{Binding Address}"
+                                               FontSize="11" TextColor="Gray" />
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4"
+                                                         HorizontalOptions="End">
+                                        <Label Text="{Binding CreditLimit, StringFormat='حد الائتمان: {0:N0}'}"
+                                               FontSize="12" TextColor="DarkGreen" />
+                                        <Label Text="{Binding Balance, StringFormat='الرصيد: {0:N0}'}"
+                                               FontSize="12" />
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                                            <Button Grid.Column="0"
+                                                    Text="تعديل"
+                                                    FontSize="11"
+                                                    HeightRequest="32"
+                                                    BackgroundColor="#2196F3"
+                                                    CommandParameter="{Binding .}"
+                                                    Clicked="OnEditClicked" />
+                                            <Button Grid.Column="1"
+                                                    Text="حذف"
+                                                    FontSize="11"
+                                                    HeightRequest="32"
+                                                    BackgroundColor="#F44336"
+                                                    CommandParameter="{Binding .}"
+                                                    Clicked="OnDeleteClicked" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+
+        </Grid>
     </ContentPage.Content>
 </ContentPage>

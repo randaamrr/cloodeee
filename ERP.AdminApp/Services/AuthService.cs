@@ -1,49 +1,27 @@
-using ERP.AdminApp.Data;
 using ERP.AdminApp.Models;
-using Microsoft.EntityFrameworkCore;
 
 namespace ERP.AdminApp.Services;
 
 public class AuthService
 {
-    private readonly LocalDbContext _context;
+    private readonly ApiClient _api;
 
-    public AuthService(LocalDbContext context)
+    public AuthService(ApiClient api)
     {
-        _context = context;
+        _api = api;
     }
 
     public async Task<AuthResponse> LoginAsync(string username, string password)
     {
         try
         {
-            var user = await _context.Users
-                .FirstOrDefaultAsync(u => u.Username == username && u.IsActive);
-
-            if (user == null || !BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
-            {
-                return new AuthResponse
-                {
-                    Success = false,
-                    Message = "اسم المستخدم أو كلمة المرور غير صحيحة"
-                };
-            }
-
-            return new AuthResponse
-            {
-                Success = true,
-                Token = user.Id.ToString(),
-                Message = "تم تسجيل الدخول بنجاح",
-                Role = user.Role
-            };
+            var request = new { Username = username, Password = password };
+            var result = await _api.PostAsync<object, AuthResponse>("api/auth/login", request);
+            return result ?? new AuthResponse { Success = false, Message = "لا يوجد استجابة من السيرفر" };
         }
         catch (Exception ex)
         {
-            return new AuthResponse
-            {
-                Success = false,
-                Message = $"خطأ: {ex.Message}"
-            };
+            return new AuthResponse { Success = false, Message = $"خطأ في الاتصال: {ex.Message}" };
         }
     }
 

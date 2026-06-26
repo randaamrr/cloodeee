@@ -5,14 +5,45 @@
              Title="متابعة المناديب">
 
     <ContentPage.Content>
-        <VerticalStackLayout Padding="30" VerticalOptions="Center">
-            <Label Text="🧑‍💼 شاشة متابعة المناديب"
-                   FontSize="22"
-                   HorizontalOptions="Center" />
-            <Label Text="(قيد التطوير - هتتربط بالـ API بعدين)"
-                   FontSize="14"
-                   TextColor="Gray"
-                   HorizontalOptions="Center" />
-        </VerticalStackLayout>
+        <Grid RowDefinitions="Auto,*" Padding="15">
+
+            <Label Grid.Row="0"
+                   x:Name="LoadingLabel"
+                   Text="جاري التحميل..."
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   Margin="0,10"
+                   IsVisible="False" />
+
+            <RefreshView Grid.Row="1"
+                         x:Name="RefreshView"
+                         Refreshing="OnRefreshing">
+                <CollectionView x:Name="RepsCollectionView">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,5" Padding="15" CornerRadius="8" BorderColor="LightGray">
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                        <Label Text="{Binding RepName}"
+                                               FontSize="16" FontAttributes="Bold" />
+                                        <Label Text="{Binding InvoiceCount, StringFormat='عدد الفواتير: {0}'}"
+                                               FontSize="13" TextColor="Gray" />
+                                    </VerticalStackLayout>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4"
+                                                         HorizontalOptions="End" VerticalOptions="Center">
+                                        <Label Text="{Binding TotalSales, StringFormat='{0:N2} ج.م'}"
+                                               FontSize="16" FontAttributes="Bold" TextColor="DarkGreen" />
+                                    </VerticalStackLayout>
+
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+
+        </Grid>
     </ContentPage.Content>
 </ContentPage>
